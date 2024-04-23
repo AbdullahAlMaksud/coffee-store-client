@@ -1,5 +1,5 @@
 import React, { createContext, useState } from 'react';
-import { getAuth, createUserWithEmailAndPassword } from "firebase/auth"
+import { getAuth, createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth"
 import app from '../firebase/firebase.config';
 
 const auth = getAuth(app);
@@ -14,10 +14,16 @@ const AuthProvider = ({ children }) => {
         return createUserWithEmailAndPassword(auth, email, password);
     }
 
+    const signInUser = (email, password) =>{
+        setLoading(true);
+        return signInWithEmailAndPassword(auth, email, password);
+    }
+
     const userInfo = {
         user,
         loading,
-        createUser
+        createUser,
+        signInUser
     }
     return (
         <AuthContext.Provider value={userInfo}>

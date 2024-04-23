@@ -18,19 +18,36 @@ const SignUp = () => {
         console.log(email, password);
         createUser(email, password)
             // .then((result) => {
-            //     console.log(result.user)
+            //     console.log(result.user);
             // })
             // .catch((error) => {
-            //     console.error(error)
+            //     console.error(error);
             // })
             .then((userCredential) => {
-                const user = userCredential.user;
-                console.log(user)
+                const userInfo = userCredential.user;
+                console.log(userInfo);
+                // New User Created
+                const createdAt = userInfo?.metadata?.creationTime;
+                const user = { email, createdAt: createdAt };
+                fetch('http://localhost:5000/user', {
+                    method: 'POST',
+                    headers: {
+                        'content-type': 'application/json'
+                    },
+                    body: JSON.stringify(user)
+                })
+                    .then(res => res.json())
+                    .then(data => {
+                        console.log(data);
+                        if (data.insertedId) {
+                            console.log('User Added In the database')
+                        }
+                    })
             })
             .catch((error) => {
                 const errorCode = error.code;
                 const errorMessage = error.message;
-                
+
                 console.log(errorCode, errorMessage)
             });
     }
